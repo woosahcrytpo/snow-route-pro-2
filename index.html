@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Snow Route Pro – Daily Routes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+    }
+    header {
+      background: #020617;
+      border-bottom: 1px solid #1f2937;
+      padding: 0.75rem 1rem;
+    }
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .brand h1 {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: .75rem;
+      color: #9ca3af;
+    }
+    .logo {
+      font-size: 1.5rem;
+    }
+    .tabs {
+      display: flex;
+      margin-top: .75rem;
+      gap: .5rem;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: .5rem;
+      border-radius: 999px;
+      border: none;
+      font-size: .85rem;
+      cursor: pointer;
+      background: #0b1120;
+      color: #9ca3af;
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, #22c55e, #0ea5e9);
+      color: #020617;
+      font-weight: 600;
+    }
+    main {
+      padding: 1rem;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: .75rem;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    .text-muted {
+      color: #9ca3af;
+      font-size: .8rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: .5rem;
+    }
+    .field label {
+      font-size: .75rem;
+      color: #9ca3af;
+      margin-bottom: .15rem;
+    }
+    .field input, .field select, .field textarea {
+      background: #020617;
+      border-radius: .5rem;
+      border: 1px solid #1f2937;
+      padding: .4rem .5rem;
+      color: #e5e7eb;
+      font-size: .85rem;
+    }
+    .field-row {
+      display: flex;
+      gap: .5rem;
+    }
+    .field-row .field {
+      flex: 1;
+    }
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: .4rem .9rem;
+      background: linear-gradient(90deg, #22c55e, #0ea5e9);
+      color: #020617;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid #374151;
+      color: #e5e7eb;
+    }
+    .card {
+      background: #020617;
+      border-radius: .75rem;
+      border: 1px solid #1f2937;
+      padding: .75rem;
+      margin-bottom: .75rem;
+    }
+    .card-title {
+      margin: 0 0 .3rem 0;
+      font-size: .95rem;
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: .1rem .5rem;
+      border-radius: 999px;
+      font-size: .7rem;
+      background: #0b1120;
+      border: 1px solid #1f2937;
+      margin-right: .25rem;
+    }
+    .customer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .5rem;
+      margin-bottom: .25rem;
+    }
+    .customer-name {
+      font-weight: 600;
+      font-size: .95rem;
+    }
+    .customer-meta {
+      font-size: .75rem;
+      color: #9ca3af;
+    }
+    .services-row {
+      margin-top: .25rem;
+      margin-bottom: .25rem;
+    }
+    .route-item {
+      display: flex;
+      justify-content: space-between;
+      gap: .5rem;
+      align-items: flex-start;
+      padding: .4rem 0;
+      border-bottom: 1px solid #1f2937;
+    }
+    .route-left {
+      flex: 1;
+    }
+    .route-name {
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    .route-address {
+      font-size: .8rem;
+      color: #9ca3af;
+    }
+    .route-actions {
+      display: flex;
+      flex-direction: column;
+      gap: .25rem;
+    }
+    .small-btn {
+      padding: .25rem .6rem;
+      font-size: .75rem;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      margin-top: .25rem;
+    }
+    .done-label {
+      font-size: .75rem;
+    }
+    .weather-frame {
+      width: 100%;
+      height: 70vh;
+      border: none;
+      border-radius: .75rem;
+      overflow: hidden;
+    }
+    footer {
+      border-top: 1px solid #1f2937;
+      padding: .5rem 1rem;
+      font-size: .75rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media (min-width: 800px) {
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand-row">
+    <div class="brand">
+      <span class="logo">❄️</span>
+      <div>
+        <h1>Snow Route Pro</h1>
+        <p class="subtitle">Daily routes, drivers & customers</p>
+      </div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="daily">Daily Route</button>
+    <button class="tab-btn" data-tab="customers">Customers</button>
+    <button class="tab-btn" data-tab="weather">Weather</button>
+  </div>
+</header>
+
+<main>
+  <!-- Daily Route -->
+  <section id="view-daily">
+    <div class="section-header">
+      <h2>Daily Route</h2>
+      <button class="btn secondary" id="btn-build-route">Build Route in Google Maps</button>
+    </div>
+    <p class="text-muted">Pick a date and driver. This builds a fresh list every day from your customer assignments.</p>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="route-date">Date</label>
+        <input type="date" id="route-date">
+      </div>
+      <div class="field">
+        <label for="route-driver">Driver</label>
+        <select id="route-driver"></select>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="text-muted">Customers assigned to this driver will show here. You can mark them done and clock them in/out for the selected date.</p>
+      <div id="route-list"></div>
+    </div>
+  </section>
+
+  <!-- Customers -->
+  <section id="view-customers" style="display:none;">
+    <div class="section-header">
+      <h2>Customers</h2>
+      <button class="btn secondary" id="btn-clear-customers">Clear All (careful)</button>
+    </div>
+    <p class="text-muted">
+      Master customer list. You can edit customer data and change which driver is assigned.
+      Changes update the Daily Route tab automatically.
+    </p>
+
+    <div class="card">
+      <h3 class="card-title">Add / Edit Customer</h3>
+      <form id="customer-form">
+        <input type="hidden" id="customer-id">
+        <div class="field">
+          <label>Customer Name</label>
+          <input id="customer-name" required>
+        </div>
+        <div class="field">
+          <label>Address (for GPS)</label>
+          <input id="customer-address" placeholder="e.g. 123 Main St, Crown Point IN">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Services</label>
+            <div style="display:flex;flex-wrap:wrap;gap:.4rem;font-size:.8rem;">
+              <label><input type="checkbox" id="svc-plow"> Plow</label>
+              <label><input type="checkbox" id="svc-salt"> Salt</label>
+              <label><input type="checkbox" id="svc-shovel"> Shovel</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Driver</label>
+            <select id="customer-driver"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Notes</label>
+          <textarea id="customer-notes" rows="2"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:.5rem;">
+          <button type="button" class="btn secondary" id="btn-reset-form">Cancel</button>
+          <button type="submit" class="btn" id="btn-save-customer">Save Customer</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="customers-list"></div>
+  </section>
+
+  <!-- Weather -->
+  <section id="view-weather" style="display:none;">
+    <div class="section-header">
+      <h2>Weather Radar</h2>
+    </div>
+    <p class="text-muted">
+      Embedded radar from weather.com for Gary, IN. You can scroll/zoom inside this frame.
+    </p>
+    <div class="card">
+      <iframe
+        class="weather-frame"
+        src="https://weather.com/weather/radar/interactive/l/Gary+Indiana+46407?canonicalCityId=511f1b53f4357c1a3e85143cf88d8ff1"
+      ></iframe>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Snow Route Pro &copy; 2025</span>
+  <span style="font-size:.7rem;">Drivers: Baker · Slim · Lucas</span>
+</footer>
+
+<script>
+  // --- Basic data & storage ---
+  const DRIVERS = ["Baker", "Slim", "Lucas"];
+  const LS_CUSTOMERS = "srp_customers_v1";
+  const LS_DONE = "srp_done_v1";      // per-date done flags
+  const LS_TIME = "srp_time_v1";      // per-date time logs (clock in/out)
+
+  function loadCustomers() {
+    try {
+      const raw = localStorage.getItem(LS_CUSTOMERS);
+      if (!raw) return [];
+      const data = JSON.parse(raw);
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCustomers(list) {
+    localStorage.setItem(LS_CUSTOMERS, JSON.stringify(list));
+  }
+
+  function loadDoneMap() {
+    try {
+      const raw = localStorage.getItem(LS_DONE);
+      if (!raw) return {};
+      const d = JSON.parse(raw);
+      return d && typeof d === "object" ? d : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveDoneMap(map) {
+    localStorage.setItem(LS_DONE, JSON.stringify(map));
+  }
+
+  function loadTimeMap() {
+    try {
+      const raw = localStorage.getItem(LS_TIME);
+      if (!raw) return {};
+      const d = JSON.parse(raw);
+      return d && typeof d === "object" ? d : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveTimeMap(map) {
+    localStorage.setItem(LS_TIME, JSON.stringify(map));
+  }
+
+  function getTodayISO() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth()+1).padStart(2,"0");
+    const day = String(d.getDate()).padStart(2,"0");
+    return `${y}-${m}-${day}`;
+  }
+
+  // --- Tabs ---
+  const tabButtons = document.querySelectorAll(".tab-btn");
+  const views = {
+    daily: document.getElementById("view-daily"),
+    customers: document.getElementById("view-customers"),
+    weather: document.getElementById("view-weather")
+  };
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const tab = btn.dataset.tab;
+      tabButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      Object.entries(views).forEach(([name, el]) => {
+        el.style.display = name === tab ? "block" : "none";
+      });
+      if (tab === "daily") renderDailyRoute();
+      if (tab === "customers") renderCustomerList();
+    });
+  });
+
+  // --- Driver selects ---
+  const routeDriverSelect = document.getElementById("route-driver");
+  const customerDriverSelect = document.getElementById("customer-driver");
+  function fillDriverSelect(selectEl, addBlank = false) {
+    selectEl.innerHTML = "";
+    if (addBlank) {
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = "Unassigned";
+      selectEl.appendChild(opt);
+    }
+    DRIVERS.forEach(d => {
+      const opt = document.createElement("option");
+      opt.value = d;
+      opt.textContent = d;
+      selectEl.appendChild(opt);
+    });
+  }
+  fillDriverSelect(routeDriverSelect, false);
+  fillDriverSelect(customerDriverSelect, false);
+
+  // Set defaults
+  document.getElementById("route-date").value = getTodayISO();
+  routeDriverSelect.value = DRIVERS[0];
+
+  // --- Customers UI ---
+  const customersListEl = document.getElementById("customers-list");
+  const customerForm = document.getElementById("customer-form");
+  const customerIdInput = document.getElementById("customer-id");
+  const customerNameInput = document.getElementById("customer-name");
+  const customerAddressInput = document.getElementById("customer-address");
+  const customerNotesInput = document.getElementById("customer-notes");
+  const svcPlow = document.getElementById("svc-plow");
+  const svcSalt = document.getElementById("svc-salt");
+  const svcShovel = document.getElementById("svc-shovel");
+
+  document.getElementById("btn-reset-form").addEventListener("click", () => {
+    resetCustomerForm();
+  });
+
+  customerForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let list = loadCustomers();
+    const id = customerIdInput.value || String(Date.now());
+    const existingIndex = list.findIndex(c => c.id === id);
+
+    const services = [];
+    if (svcPlow.checked) services.push("plow");
+    if (svcSalt.checked) services.push("salt");
+    if (svcShovel.checked) services.push("shovel");
+
+    const customer = {
+      id,
+      name: customerNameInput.value.trim(),
+      address: customerAddressInput.value.trim(),
+      notes: customerNotesInput.value.trim(),
+      driver: customerDriverSelect.value,
+      services
+    };
+
+    if (!customer.name) {
+      alert("Customer name is required.");
+      return;
+    }
+
+    if (existingIndex >= 0) {
+      list[existingIndex] = customer;
+    } else {
+      list.push(customer);
+    }
+
+    saveCustomers(list);
+    resetCustomerForm();
+    renderCustomerList();
+    renderDailyRoute(); // keep daily view in sync
+  });
+
+  function resetCustomerForm() {
+    customerIdInput.value = "";
+    customerNameInput.value = "";
+    customerAddressInput.value = "";
+    customerNotesInput.value = "";
+    svcPlow.checked = false;
+    svcSalt.checked = false;
+    svcShovel.checked = false;
+    customerDriverSelect.value = DRIVERS[0];
+  }
+
+  function renderCustomerList() {
+    const list = loadCustomers();
+    customersListEl.innerHTML = "";
+    if (!list.length) {
+      customersListEl.innerHTML = '<p class="text-muted">No customers yet. Add some above.</p>';
+      return;
+    }
+
+    list.forEach(c => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const header = document.createElement("div");
+      header.className = "customer-header";
+
+      const left = document.createElement("div");
+      const nameEl = document.createElement("div");
+      nameEl.className = "customer-name";
+      nameEl.textContent = c.name;
+      const metaEl = document.createElement("div");
+      metaEl.className = "customer-meta";
+      metaEl.textContent = c.address || "No address";
+      left.appendChild(nameEl);
+      left.appendChild(metaEl);
+
+      const right = document.createElement("div");
+      right.style.minWidth = "110px";
+      const driverLabel = document.createElement("div");
+      driverLabel.className = "customer-meta";
+      driverLabel.textContent = "Driver";
+      const driverSelect = document.createElement("select");
+      driverSelect.style.width = "100%";
+      driverSelect.style.background = "#020617";
+      driverSelect.style.color = "#e5e7eb";
+      driverSelect.style.borderRadius = ".5rem";
+      driverSelect.style.border = "1px solid #1f2937";
+      fillDriverSelect(driverSelect, true);
+      driverSelect.value = c.driver || "";
+      driverSelect.addEventListener("change", () => {
+        // UPDATE DRIVER PER CUSTOMER
+        const list2 = loadCustomers();
+        const idx = list2.findIndex(x => x.id === c.id);
+        if (idx >= 0) {
+          list2[idx].driver = driverSelect.value;
+          saveCustomers(list2);
+          renderDailyRoute();
+        }
+      });
+
+      right.appendChild(driverLabel);
+      right.appendChild(driverSelect);
+
+      header.appendChild(left);
+      header.appendChild(right);
+      card.appendChild(header);
+
+      const servicesRow = document.createElement("div");
+      servicesRow.className = "services-row";
+      if (c.services && c.services.length) {
+        c.services.forEach(s => {
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          if (s === "plow") badge.textContent = "Plow";
+          else if (s === "salt") badge.textContent = "Salt";
+          else if (s === "shovel") badge.textContent = "Shovel";
+          else badge.textContent = s;
+          servicesRow.appendChild(badge);
+        });
+      } else {
+        const t = document.createElement("span");
+        t.className = "text-muted";
+        t.textContent = "No services set";
+        servicesRow.appendChild(t);
+      }
+      card.appendChild(servicesRow);
+
+      if (c.notes) {
+        const notesEl = document.createElement("div");
+        notesEl.className = "customer-meta";
+        notesEl.textContent = "Notes: " + c.notes;
+        card.appendChild(notesEl);
+      }
+
+      const actions = document.createElement("div");
+      actions.style.marginTop = ".4rem";
+      actions.style.display = "flex";
+      actions.style.justifyContent = "flex-end";
+      actions.style.gap = ".4rem";
+
+      const mapsBtn = document.createElement("button");
+      mapsBtn.className = "btn secondary small-btn";
+      mapsBtn.textContent = "Maps";
+      mapsBtn.addEventListener("click", () => {
+        if (!c.address) {
+          alert("No address set for this customer.");
+          return;
+        }
+        const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.address);
+        window.open(url, "_blank");
+      });
+
+      const editBtn = document.createElement("button");
+      editBtn.className = "btn secondary small-btn";
+      editBtn.textContent = "Edit";
+      editBtn.addEventListener("click", () => {
+        customerIdInput.value = c.id;
+        customerNameInput.value = c.name;
+        customerAddressInput.value = c.address || "";
+        customerNotesInput.value = c.notes || "";
+        svcPlow.checked = (c.services || []).includes("plow");
+        svcSalt.checked = (c.services || []).includes("salt");
+        svcShovel.checked = (c.services || []).includes("shovel");
+        customerDriverSelect.value = c.driver || DRIVERS[0];
+        window.scrollTo({top: 0, behavior: "smooth"});
+      });
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "btn secondary small-btn";
+      delBtn.textContent = "Delete";
+      delBtn.addEventListener("click", () => {
+        if (!confirm("Delete this customer?")) return;
+        let list3 = loadCustomers().filter(x => x.id !== c.id);
+        saveCustomers(list3);
+        renderCustomerList();
+        renderDailyRoute();
+      });
+
+      actions.appendChild(mapsBtn);
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      card.appendChild(actions);
+
+      customersListEl.appendChild(card);
+    });
+  }
+
+  document.getElementById("btn-clear-customers").addEventListener("click", () => {
+    if (!confirm("Clear ALL customers from this browser?")) return;
+    saveCustomers([]);
+    renderCustomerList();
+    renderDailyRoute();
+  });
+
+  // --- Daily Route UI ---
+  const routeDateInput = document.getElementById("route-date");
+  const routeListEl = document.getElementById("route-list");
+  const buildRouteBtn = document.getElementById("btn-build-route");
+
+  routeDateInput.addEventListener("change", renderDailyRoute);
+  routeDriverSelect.addEventListener("change", renderDailyRoute);
+
+  function renderDailyRoute() {
+    const date = routeDateInput.value || getTodayISO();
+    const driver = routeDriverSelect.value;
+    const customers = loadCustomers().filter(c => c.driver === driver);
+    const doneMap = loadDoneMap();
+    const timeMap = loadTimeMap();
+    const keyPrefix = `${date}::${driver}::`;
+
+    routeListEl.innerHTML = "";
+
+    if (!customers.length) {
+      routeListEl.innerHTML = '<p class="text-muted">No customers assigned to this driver.</p>';
+      return;
+    }
+
+    customers.forEach(c => {
+      const item = document.createElement("div");
+      item.className = "route-item";
+
+      const left = document.createElement("div");
+      left.className = "route-left";
+      const nameEl = document.createElement("div");
+      nameEl.className = "route-name";
+      nameEl.textContent = c.name;
+      const addrEl = document.createElement("div");
+      addrEl.className = "route-address";
+      addrEl.textContent = c.address || "No address";
+
+      const svcEl = document.createElement("div");
+      svcEl.style.marginTop = ".25rem";
+      if (c.services && c.services.length) {
+        c.services.forEach(s => {
+          const b = document.createElement("span");
+          b.className = "badge";
+          if (s === "plow") b.textContent = "Plow";
+          else if (s === "salt") b.textContent = "Salt";
+          else if (s === "shovel") b.textContent = "Shovel";
+          else b.textContent = s;
+          svcEl.appendChild(b);
+        });
+      } else {
+        const t = document.createElement("span");
+        t.className = "text-muted";
+        t.textContent = "No services set";
+        svcEl.appendChild(t);
+      }
+
+      const cbRow = document.createElement("div");
+      cbRow.className = "checkbox-row";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      const doneKey = keyPrefix + c.id;
+      cb.checked = !!doneMap[doneKey];
+      cb.addEventListener("change", () => {
+        const map = loadDoneMap();
+        if (cb.checked) map[doneKey] = true;
+        else delete map[doneKey];
+        saveDoneMap(map);
+      });
+      const lbl = document.createElement("span");
+      lbl.className = "done-label";
+      lbl.textContent = "Done for this day";
+      cbRow.appendChild(cb);
+      cbRow.appendChild(lbl);
+
+      // Time row for clock in/out
+      const timeRow = document.createElement("div");
+      timeRow.className = "customer-meta";
+      const timeKey = keyPrefix + c.id;
+      const tInfo = timeMap[timeKey] || null;
+
+      if (tInfo && tInfo.timeIn && tInfo.timeOut) {
+        const inTime = new Date(tInfo.timeIn);
+        const outTime = new Date(tInfo.timeOut);
+        const inStr = inTime.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+        const outStr = outTime.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+        const dur = typeof tInfo.durationMinutes === "number" ? tInfo.durationMinutes : "";
+        timeRow.textContent = `In: ${inStr}, Out: ${outStr}${dur !== "" ? ` (${dur} min)` : ""}`;
+      } else if (tInfo && tInfo.timeIn && !tInfo.timeOut) {
+        const inTime = new Date(tInfo.timeIn);
+        const inStr = inTime.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+        timeRow.textContent = `Clocked in at ${inStr} (still running)`;
+      } else {
+        timeRow.textContent = "No time logged yet.";
+      }
+
+      left.appendChild(nameEl);
+      left.appendChild(addrEl);
+      left.appendChild(svcEl);
+      left.appendChild(cbRow);
+      left.appendChild(timeRow);
+
+      const actions = document.createElement("div");
+      actions.className = "route-actions";
+
+      const mapsBtn = document.createElement("button");
+      mapsBtn.className = "btn secondary small-btn";
+      mapsBtn.textContent = "GPS";
+      mapsBtn.addEventListener("click", () => {
+        if (!c.address) {
+          alert("No address set.");
+          return;
+        }
+        const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.address);
+        window.open(url, "_blank");
+      });
+
+      const timeBtn = document.createElement("button");
+      timeBtn.className = "btn secondary small-btn";
+      let label;
+      if (!tInfo || !tInfo.timeIn) {
+        label = "Clock In";
+      } else if (tInfo.timeIn && !tInfo.timeOut) {
+        label = "Clock Out";
+      } else {
+        label = "Reset Time";
+      }
+      timeBtn.textContent = label;
+
+      timeBtn.addEventListener("click", () => {
+        const dateNow = new Date();
+        const mapTime = loadTimeMap();
+        const mapDone = loadDoneMap();
+        const existing = mapTime[timeKey];
+
+        if (!existing || !existing.timeIn) {
+          // Clock IN
+          mapTime[timeKey] = { timeIn: dateNow.toISOString() };
+          saveTimeMap(mapTime);
+        } else if (existing.timeIn && !existing.timeOut) {
+          // Clock OUT
+          const end = dateNow;
+          const start = new Date(existing.timeIn);
+          const duration = Math.max(0, Math.round((end - start) / 60000));
+          mapTime[timeKey] = {
+            timeIn: existing.timeIn,
+            timeOut: end.toISOString(),
+            durationMinutes: duration
+          };
+          // Mark done for this day as well
+          mapDone[doneKey] = true;
+          saveTimeMap(mapTime);
+          saveDoneMap(mapDone);
+        } else {
+          // Reset
+          if (!confirm("Reset timing for this stop for this day?")) return;
+          delete mapTime[timeKey];
+          delete mapDone[doneKey];
+          saveTimeMap(mapTime);
+          saveDoneMap(mapDone);
+        }
+
+        renderDailyRoute();
+      });
+
+      actions.appendChild(mapsBtn);
+      actions.appendChild(timeBtn);
+
+      item.appendChild(left);
+      item.appendChild(actions);
+      routeListEl.appendChild(item);
+    });
+  }
+
+  // Build multi-stop route in Google Maps
+  buildRouteBtn.addEventListener("click", () => {
+    const date = routeDateInput.value || getTodayISO();
+    const driver = routeDriverSelect.value;
+    const customers = loadCustomers()
+      .filter(c => c.driver === driver && c.address && c.address.trim() !== "");
+
+    if (!customers.length) {
+      alert("No customers with addresses assigned to this driver.");
+      return;
+    }
+
+    // Use list order as route order
+    const stops = customers.map(c => c.address.trim());
+    let url = "";
+
+    if (stops.length === 1) {
+      // Single destination
+      url = "https://www.google.com/maps/dir/?api=1&destination=" +
+            encodeURIComponent(stops[0]);
+    } else {
+      const origin = encodeURIComponent(stops[0]);
+      const destination = encodeURIComponent(stops[stops.length - 1]);
+      const mid = stops.slice(1, -1);
+      const waypoints = mid.map(a => encodeURIComponent(a)).join("%7C");
+      url = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}`;
+      if (waypoints) {
+        url += `&waypoints=${waypoints}`;
+      }
+    }
+
+    window.open(url, "_blank");
+  });
+
+  // Initial render
+  renderCustomerList();
+  renderDailyRoute();
+</script>
+</body>
+</html>
